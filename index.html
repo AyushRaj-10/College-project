@@ -302,6 +302,79 @@
     }
     .section-title em { color: var(--accent); font-style: italic; }
 
+    /* ── EXPERIENCE ── */
+    .exp-section { background: var(--surface); }
+    .exp-card {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 44px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .exp-card::before {
+      content: '';
+      position: absolute;
+      top: -120px; left: -120px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(127,239,189,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .exp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+    .exp-role {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      color: var(--text);
+    }
+    .exp-period {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      padding-top: 8px;
+    }
+    .exp-company {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--accent2);
+      letter-spacing: 0.03em;
+      margin-bottom: 24px;
+    }
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .exp-bullets li {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding-left: 18px;
+      position: relative;
+      line-height: 1.65;
+      max-width: 760px;
+    }
+    .exp-bullets li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+    .exp-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     /* ── SKILLS ── */
     .skills-section { background: var(--surface); }
 
@@ -658,6 +731,7 @@
       .hero-stats { gap: 28px; }
       .project-row { grid-template-columns: 1fr; gap: 20px; padding: 28px; }
       .ach-grid { grid-template-columns: 1fr; }
+      .exp-card { padding: 32px 24px; }
       footer { flex-direction: column; gap: 12px; text-align: center; }
     }
   </style>
@@ -670,6 +744,7 @@
 <nav id="nav">
   <div class="nav-logo">Ayush Raj.</div>
   <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#oss">Open Source</a></li>
@@ -687,7 +762,7 @@
     </p>
     <div class="hero-stats">
       <div class="stat-item">
-        <div class="stat-num">8.8<span>0</span></div>
+        <div class="stat-num">8.8<span>5</span></div>
         <div class="stat-label">CGPA</div>
       </div>
       <div class="stat-item">
@@ -695,7 +770,7 @@
         <div class="stat-label">PRs Merged</div>
       </div>
       <div class="stat-item">
-        <div class="stat-num">4<span>+</span></div>
+        <div class="stat-num">6<span>+</span></div>
         <div class="stat-label">Projects Built</div>
       </div>
     </div>
@@ -705,13 +780,45 @@
     </div>
 
     <div class="hero-badge">
-      <div class="badge-label">Hackathon</div>
-      <div class="badge-val">3rd Place</div>
-      <div class="badge-sub">ElectroLython — Top 4%<br>out of 80 teams</div>
+      <div class="badge-label">Experience</div>
+      <div class="badge-val">Product Intern</div>
+      <div class="badge-sub">Beaoct Lab<br>Apr 2026 – Aug 2026</div>
       <div class="badge-divider"></div>
       <div class="badge-label">Open Source</div>
       <div class="badge-val">Top 3.2%</div>
-      <div class="badge-sub">SWOC 2025<br>19th / 600+ contributors</div>
+      <div class="badge-sub">SWOC 2026<br>19th / 600+ contributors</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="exp-section">
+  <div class="section-inner">
+    <p class="section-label reveal">Work History</p>
+    <h2 class="section-title reveal">Professional <em>Experience</em></h2>
+    <div class="exp-card reveal">
+      <div class="exp-top">
+        <h3 class="exp-role">Product Intern</h3>
+        <span class="exp-period">Apr 2026 – Aug 2026</span>
+      </div>
+      <div class="exp-company">Beaoct Lab · Remote</div>
+      <ul class="exp-bullets">
+        <li>Rebuilt LangChain-based retrieval pipelines with optimized prompt orchestration, improving system metrics from 4.6 to 9.4 — a 2×+ gain.</li>
+        <li>Designed and shipped 15+ REST APIs covering Razorpay payments, password recovery, Redis TTL-based OTP auth, subscriptions, rate limiting, and Zod validation.</li>
+        <li>Architected tier-based service authorization to dynamically provision backend capabilities based on active user subscriptions.</li>
+        <li>Integrated Redis caching for high-traffic read endpoints, cutting API latency and database load while preserving data consistency.</li>
+        <li>Built an API key rotation layer for inference workflows, distributing requests across multiple provider keys to prevent rate-limit bottlenecks.</li>
+        <li>Developed an Admin Dashboard with RBAC for managing users, subscriptions, and production website configurations.</li>
+        <li>Implemented end-to-end frontend integration for auth, payments, subscriptions, and feedback modules, refactoring React/Tailwind components.</li>
+      </ul>
+      <div class="exp-stack">
+        <span class="stack-tag">LangChain</span>
+        <span class="stack-tag">Node.js</span>
+        <span class="stack-tag">React</span>
+        <span class="stack-tag">Redis</span>
+        <span class="stack-tag">Razorpay</span>
+        <span class="stack-tag">Zod</span>
+      </div>
     </div>
   </div>
 </section>
@@ -727,17 +834,9 @@
         <div class="skill-tags">
           <span class="tag">C++</span>
           <span class="tag">JavaScript</span>
+          <span class="tag">TypeScript</span>
           <span class="tag">Python</span>
-        </div>
-      </div>
-      <div class="skill-cell">
-        <div class="skill-cat">Backend</div>
-        <div class="skill-tags">
-          <span class="tag">Node.js</span>
-          <span class="tag">Express.js</span>
-          <span class="tag">Socket.io</span>
-          <span class="tag">LangChain</span>
-          <span class="tag">REST APIs</span>
+          <span class="tag">SQL</span>
         </div>
       </div>
       <div class="skill-cell">
@@ -748,24 +847,42 @@
         </div>
       </div>
       <div class="skill-cell">
+        <div class="skill-cat">Backend</div>
+        <div class="skill-tags">
+          <span class="tag">Node.js</span>
+          <span class="tag">Express.js</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">Socket.io</span>
+          <span class="tag">JWT</span>
+          <span class="tag">RBAC</span>
+          <span class="tag">Zod</span>
+        </div>
+      </div>
+      <div class="skill-cell">
         <div class="skill-cat">Databases</div>
         <div class="skill-tags">
           <span class="tag">PostgreSQL</span>
           <span class="tag">MongoDB</span>
           <span class="tag">Redis</span>
           <span class="tag">Pinecone</span>
+          <span class="tag">Qdrant</span>
         </div>
       </div>
-      <div class="skill-cell" style="grid-column: span 2;">
-        <div class="skill-cat">Systems &amp; Tools</div>
+      <div class="skill-cell">
+        <div class="skill-cat">AI Workflows</div>
+        <div class="skill-tags">
+          <span class="tag">LangChain</span>
+          <span class="tag">LangGraph</span>
+          <span class="tag">CrewAI</span>
+          <span class="tag">MCP</span>
+          <span class="tag">RAG</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-cat">Cloud &amp; DevOps</div>
         <div class="skill-tags">
           <span class="tag">Docker</span>
           <span class="tag">Kafka</span>
-          <span class="tag">WebSockets</span>
-          <span class="tag">JWT</span>
-          <span class="tag">RBAC</span>
-          <span class="tag">OOP</span>
-          <span class="tag">Git</span>
           <span class="tag">Vercel</span>
           <span class="tag">Render</span>
         </div>
@@ -787,42 +904,46 @@
         <div>
           <div class="proj-num">01</div>
           <h3 class="proj-name">MergeMind</h3>
-          <p class="proj-desc">AI-powered GitHub PR reviewer using LLaMA 3.3 70B with a Pinecone RAG pipeline. Feedback streams via Socket.io in under 5s for PRs under 500 lines.</p>
+          <p class="proj-desc">GitHub-integrated code review platform that processes PR webhooks, embeds code diffs into Qdrant, and generates context-aware reviews streamed live to a React 19 dashboard.</p>
           <ul class="proj-bullets">
-            <li>GitHub webhooks → diff chunking → vector retrieval → LLM inference → real-time streaming</li>
-            <li>HNSW-indexed vector retrieval via Pinecone for semantic search at scale</li>
-            <li>GitHub OAuth + JWT for multi-tenant access; Redis queues for async PR processing</li>
+            <li>Orchestrated an async event-driven pipeline using MCP clients and custom GitHub/Qdrant servers with BullMQ/Redis queues for backpressure management</li>
+            <li>Embedded code diffs into Qdrant for semantic retrieval, powering context-aware review generation via Groq</li>
+            <li>Streamed live analysis and structured findings — severity, suggestions, confidence — to the dashboard via Socket.io</li>
           </ul>
           <div class="proj-stack">
+            <span class="stack-tag">React 19</span>
+            <span class="stack-tag">Vite</span>
             <span class="stack-tag">Node.js</span>
-            <span class="stack-tag">React</span>
-            <span class="stack-tag">LLaMA 3.3 70B</span>
-            <span class="stack-tag">Pinecone</span>
-            <span class="stack-tag">Socket.io</span>
+            <span class="stack-tag">Groq</span>
+            <span class="stack-tag">Qdrant</span>
+            <span class="stack-tag">MCP</span>
+            <span class="stack-tag">BullMQ</span>
             <span class="stack-tag">Redis</span>
+            <span class="stack-tag">Socket.io</span>
           </div>
         </div>
         <a href="https://github.com/AyushRaj-10" target="_blank" class="proj-link">↗ View</a>
       </div>
 
-      <!-- Alvora -->
+      <!-- Aivora -->
       <div class="project-row reveal">
         <div>
           <div class="proj-num">02</div>
-          <h3 class="proj-name">Alvora</h3>
-          <p class="proj-desc">Real-time Neural Emotion Cinema Engine — voice transcribed via Groq Whisper, rewritten by LLaMA 3.3 70B with Valence/Arousal/Dominance vectors, synthesized via dual-route TTS.</p>
+          <h3 class="proj-name">Aivora</h3>
+          <p class="proj-desc">Real-time Neural Emotion Cinema Engine — voice transcribed via Groq Whisper, transformed into hyper-expressive dialogue, and rendered through a Three.js avatar with live lip-sync.</p>
           <ul class="proj-bullets">
-            <li>Full WebSocket pipeline: STT → Emotion AI → LLM → TTS with real-time viseme animations</li>
-            <li>Dual-route TTS: local XTTS v2 for on-device voice cloning + Cartesia SSE cloud fallback</li>
-            <li>Analytics dashboard with dual VAD tracks and per-sentence emotion chips</li>
+            <li>Engineered real-time speech transformation: transcribes voice with Groq Whisper and derives vector attributes to drive expressive dialogue generation</li>
+            <li>Built a low-latency WebSocket pipeline driving a Three.js avatar with real-time viseme lip-sync, gestures, and adaptive 2× audio gain mapping</li>
+            <li>Implemented dual-route voice synthesis using local XTTS v2 cloning and Cartesia Cloud TTS, with an analytics dashboard</li>
           </ul>
           <div class="proj-stack">
-            <span class="stack-tag">Node.js</span>
             <span class="stack-tag">React</span>
+            <span class="stack-tag">Node.js</span>
             <span class="stack-tag">Groq Whisper</span>
-            <span class="stack-tag">LLaMA 3.3 70B</span>
+            <span class="stack-tag">LLaMA 3.3</span>
             <span class="stack-tag">XTTS v2</span>
             <span class="stack-tag">Cartesia</span>
+            <span class="stack-tag">Three.js</span>
           </div>
         </div>
         <a href="https://github.com/AyushRaj-10" target="_blank" class="proj-link">↗ View</a>
@@ -833,15 +954,16 @@
         <div>
           <div class="proj-num">03</div>
           <h3 class="proj-name">RozgaarX</h3>
-          <p class="proj-desc">Microservices job platform exploring event-driven architecture at scale with centralized API Gateway, JWT + RBAC, and full Docker containerization.</p>
+          <p class="proj-desc">Scalable microservices job platform behind an API Gateway, exploring event-driven architecture with route proxying, rate limiting, JWT auth, and full Docker containerization.</p>
           <ul class="proj-bullets">
-            <li>Fault-isolated service boundaries: recruiter, candidate, notification, auth domains</li>
-            <li>Kafka for event-driven inter-service communication; Redis-backed async processing</li>
-            <li>15+ OpenAPI endpoints documented via Swagger; single-command orchestration via Docker Compose</li>
+            <li>Architected an API Gateway handling route proxying, rate limiting, JWT auth, and OpenAPI documentation</li>
+            <li>Split the backend into five deployable services, each with a dedicated PostgreSQL schema</li>
+            <li>Used Kafka event streams for async notifications and Redis-backed processing across service boundaries</li>
           </ul>
           <div class="proj-stack">
-            <span class="stack-tag">Node.js</span>
             <span class="stack-tag">React</span>
+            <span class="stack-tag">Node.js</span>
+            <span class="stack-tag">Express</span>
             <span class="stack-tag">PostgreSQL</span>
             <span class="stack-tag">Kafka</span>
             <span class="stack-tag">Redis</span>
@@ -873,7 +995,58 @@
             <span class="stack-tag">Render</span>
           </div>
         </div>
-        <a href="https://github.com/AyushRaj-10" target="_blank" class="proj-link">↗ View</a>
+        <a href="https://github.com/AyushRaj-10/Opvia" target="_blank" class="proj-link">↗ View</a>
+      </div>
+
+      <!-- Flare-RiseUp -->
+      <div class="project-row reveal">
+        <div>
+          <div class="proj-num">05</div>
+          <h3 class="proj-name">Flare-RiseUp</h3>
+          <p class="proj-desc">Decentralized DigiLocker + collaborative editing platform — a blockchain-native document vault built on IPFS storage, Flare smart contracts, and on-chain access control.</p>
+          <ul class="proj-bullets">
+            <li>Client-side AES-256-GCM encryption with wallet-based key wrapping before files ever touch IPFS storage</li>
+            <li>Smart contracts store file CIDs, SHA-256 hashes, encrypted keys, and collaborator permissions — replacing a trusted backend entirely</li>
+            <li>Integrated Flare's Data Connector, Time Series Oracle, and Service Provider for verified metadata, timestamps, and decentralized queries</li>
+            <li>Added AI security modules: a ViT-based deepfake detector and a CNN tampering-heatmap detector for uploaded documents</li>
+          </ul>
+          <div class="proj-stack">
+            <span class="stack-tag">React</span>
+            <span class="stack-tag">Node.js</span>
+            <span class="stack-tag">IPFS</span>
+            <span class="stack-tag">Flare Network</span>
+            <span class="stack-tag">Smart Contracts</span>
+            <span class="stack-tag">MetaMask</span>
+            <span class="stack-tag">ViT</span>
+            <span class="stack-tag">Python</span>
+          </div>
+        </div>
+        <a href="https://github.com/AyushRaj-10/Flare-RiseUp" target="_blank" class="proj-link">↗ View</a>
+      </div>
+
+      <!-- DeepVision -->
+      <div class="project-row reveal">
+        <div>
+          <div class="proj-num">06</div>
+          <h3 class="proj-name">DeepVision</h3>
+          <p class="proj-desc">AI-powered underwater vision system for image enhancement and threat detection — dehazing murky footage and flagging objects in real time.</p>
+          <ul class="proj-bullets">
+            <li>Built a UNet-based dehazing model to restore visibility in underwater imagery, served via a Flask microservice</li>
+            <li>Trained YOLOv8/v11 models for underwater object detection, served via a FastAPI microservice with GPU-accelerated inference</li>
+            <li>Wired up automated email alerts, Cloudinary storage, and an analytics dashboard on a Node.js/Express + MongoDB backend</li>
+          </ul>
+          <div class="proj-stack">
+            <span class="stack-tag">React</span>
+            <span class="stack-tag">Node.js</span>
+            <span class="stack-tag">FastAPI</span>
+            <span class="stack-tag">Flask</span>
+            <span class="stack-tag">PyTorch</span>
+            <span class="stack-tag">YOLO</span>
+            <span class="stack-tag">MongoDB</span>
+            <span class="stack-tag">Docker</span>
+          </div>
+        </div>
+        <a href="https://github.com/AyushRaj-10/DeepVision" target="_blank" class="proj-link">↗ View</a>
       </div>
 
     </div>
@@ -887,10 +1060,10 @@
     <h2 class="section-title reveal">Open <em>Source</em></h2>
     <div class="oss-card reveal">
       <div class="oss-rank">#19</div>
-      <h3 class="oss-title">SWOC 2025 Contributor</h3>
+      <h3 class="oss-title">SWOC 2026 Core Contributor</h3>
       <p class="oss-sub">Top 3.2% · 19th / 600+ participants nationally</p>
       <p class="oss-desc">
-        Merged 29 PRs across 4 repositories in a multi-week open-source contribution drive. Contributions span REST API development, Dashboard API integration, LLM integration, and frontend design — all reviewed and merged under rigorous open-source code review standards.
+        Merged 29 PRs across 4 repositories in a multi-week open-source contribution drive. Contributions span REST API development, backend architecture, LLM integration, and frontend redesigns — all reviewed and merged under rigorous open-source code review standards.
       </p>
       <div class="oss-repos">
         <span class="repo-chip">Car Transport — REST API</span>
@@ -910,18 +1083,18 @@
     <div class="ach-grid">
       <div class="ach-card reveal">
         <div class="ach-icon">🏆</div>
-        <h4 class="ach-headline">3rd Place / 80 Teams</h4>
-        <p class="ach-detail">ElectroLython Hackathon — engineered and demoed a full-stack solution under a 24-hour constraint, placing in the top 4% of competing teams.</p>
+        <h4 class="ach-headline">2 Wins, 3 Runner-Ups</h4>
+        <p class="ach-detail">Won 2 national engineering hackathons outright and placed runner-up in 3 additional technical competitions, engineering and demoing full-stack solutions under tight time constraints.</p>
       </div>
       <div class="ach-card reveal">
         <div class="ach-icon">⭐</div>
-        <h4 class="ach-headline">Top 3.2% SWOC 2025</h4>
+        <h4 class="ach-headline">Top 3.2% SWOC 2026</h4>
         <p class="ach-detail">Ranked 19th out of 600+ contributors nationally. Recognized among the top open-source contributors across a multi-week contribution drive.</p>
       </div>
       <div class="ach-card reveal">
-        <div class="ach-icon">🍴</div>
-        <h4 class="ach-headline">2★ CodeChef</h4>
-        <p class="ach-detail">Rating: 1432. Competitive programmer with consistent performance across algorithmic challenges in C++ and Python.</p>
+        <div class="ach-icon">🎓</div>
+        <h4 class="ach-headline">ACM Summer School</h4>
+        <p class="ach-detail">Selected for a competitive computing and software engineering program at IISc Bangalore.</p>
       </div>
     </div>
   </div>
@@ -944,7 +1117,7 @@
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">Ayush Raj.</div>
-  <div class="footer-note">© 2025 — Built with passion &amp; precision</div>
+  <div class="footer-note">© 2026 — Built with passion &amp; precision</div>
 </footer>
 
 <script>
